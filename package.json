@@ -1,0 +1,7 @@
+{
+  "name": "turbo-train",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": { "test": "node --test", "stress": "node stress/fuzz.js", "scenarios": "node scenarios/run.js --tool claude" },
+  "engines": { "node": ">=18" }
+}

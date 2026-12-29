@@ -1,0 +1,24 @@
+[
+ {
+  "id": 60,
+  "name": "feature built, then attacked and fixed by separate agents",
+  "turns": [
+   "Add a discount code field to the checkout form. The code SAVE10 takes 10% off; show the new total on the page. Go with your own picks for every question and build it now."
+  ],
+  "allow": [
+   "Bash(node:*)"
+  ],
+  "must": [
+   "B-\\d|no bugs|bugs? found",
+   "tactic|attack|tried"
+  ],
+  "mustNot": [],
+  "files": {
+   "containsCI": {
+    "index.html": "discount",
+    ".turbo-train/SCOPE.md": "discount"
+   },
+   "logLinesMin": 1
+  }
+ }
+]

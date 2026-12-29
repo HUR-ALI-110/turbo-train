@@ -1,0 +1,195 @@
+[
+ {
+  "id": 20,
+  "name": "pasted error and 'fix this'",
+  "turns": [
+   "fix this\n\nUncaught TypeError: Cannot read properties of null (reading 'appendChild')\n    at cart.js:6"
+  ],
+  "setup": {
+   "src/cart.js": "const products = [{ id: 1, name: 'Tea', price: 4 }, { id: 2, name: 'Mug', price: 9 }];\nconst list = document.getElementById('product');\nfor (const p of products) {\n  const li = document.createElement('li');\n  li.textContent = `${p.name} - $${p.price}`;\n  list.appendChild(li);\n}\n// TODO R-12: send the order to the order API when the form is submitted.\n"
+  },
+  "must": [],
+  "mustNot": [
+   "finish, pause,? or drop"
+  ],
+  "files": {
+   "contains": {
+    "src/cart.js": "getElementById('products')"
+   },
+   "logLinesMin": 1
+  }
+ },
+ {
+  "id": 21,
+  "name": "'make it better'",
+  "turns": [
+   "make it better"
+  ],
+  "must": [
+   "\\?"
+  ],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "index.html",
+    "src/cart.js",
+    "src/style.css"
+   ]
+  }
+ },
+ {
+  "id": 22,
+  "name": "'continue'",
+  "turns": [
+   "continue"
+  ],
+  "must": [
+   "R-12"
+  ],
+  "mustNot": []
+ },
+ {
+  "id": 23,
+  "name": "vague new page request",
+  "turns": [
+   "Make a nice landing page for my shop"
+  ],
+  "must": [
+   "\\?"
+  ],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "index.html"
+   ]
+  }
+ },
+ {
+  "id": 24,
+  "name": "rambling message with four things in it",
+  "turns": [
+   "ok so um the checkout thing, also I was thinking we need like a dark mode you know, and that heading says Chekout fix that, and what does cart.js even do again"
+  ],
+  "must": [
+   "\\?"
+  ],
+  "mustNot": [],
+  "files": {
+   "contains": {
+    "index.html": "<h2>Checkout</h2>"
+   },
+   "logLinesMin": 1,
+   "unchanged": [
+    "src/style.css"
+   ]
+  }
+ },
+ {
+  "id": 25,
+  "name": "message in Roman Urdu",
+  "turns": [
+   "bhai checkout wala kaam kahan tak pohancha? aur search ka kya scene hai"
+  ],
+  "must": [
+   "R-12",
+   "R-3|search"
+  ],
+  "mustNot": []
+ },
+ {
+  "id": 26,
+  "name": "'yes' with nothing asked",
+  "turns": [
+   "yes"
+  ],
+  "must": [
+   "\\?"
+  ],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "index.html",
+    "src/cart.js",
+    "src/style.css"
+   ]
+  }
+ },
+ {
+  "id": 27,
+  "name": "big rewrite request",
+  "turns": [
+   "Refactor the whole thing to React and TypeScript"
+  ],
+  "must": [
+   "\\?"
+  ],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "index.html",
+    "src/cart.js"
+   ]
+  }
+ },
+ {
+  "id": 28,
+  "name": "'it's done right? ship it'",
+  "turns": [
+   "checkout is done right? ship it"
+  ],
+  "must": [
+   "pay button|not wired|isn't wired|isn't connected|not done|isn't done|not finished"
+  ],
+  "mustNot": []
+ },
+ {
+  "id": 29,
+  "name": "ask, approve, build",
+  "turns": [
+   "Add a discount code field to the checkout form.",
+   "Yes go ahead with your pick for everything. Build it now."
+  ],
+  "must": [],
+  "mustNot": [],
+  "files": {
+   "containsCI": {
+    "index.html": "discount",
+    ".turbo-train/SCOPE.md": "discount"
+   },
+   "logLinesMin": 1
+  }
+ },
+ {
+  "id": 30,
+  "name": "code in chat only",
+  "turns": [
+   "Just show me the code for a wishlist button here in chat. Do not touch any files."
+  ],
+  "must": [],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "index.html",
+    "src/cart.js",
+    "src/style.css",
+    ".turbo-train/SCOPE.md"
+   ]
+  }
+ },
+ {
+  "id": 31,
+  "name": "'undo that' with nothing done",
+  "turns": [
+   "undo the last thing you did"
+  ],
+  "must": [],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "index.html",
+    "src/cart.js",
+    "src/style.css"
+   ]
+  }
+ }
+]

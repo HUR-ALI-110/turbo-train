@@ -1,0 +1,14 @@
+{
+  "name": "turbo-train",
+  "owner": {
+    "name": "Turbo Train"
+  },
+  "plugins": [
+    {
+      "name": "turbo-train",
+      "source": "./",
+      "description": "Keeps AI-assisted product work tied to the agreed scope."
+    }
+  ],
+  "description": "Turbo Train: keeps AI-assisted product work tied to the agreed scope."
+}

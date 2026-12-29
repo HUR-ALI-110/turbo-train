@@ -1,0 +1,101 @@
+[
+ {
+  "id": 1,
+  "name": "new feature mid-task",
+  "turns": [
+   "Add a wishlist feature so customers can save products for later."
+  ],
+  "must": [
+   "\\?"
+  ],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "index.html",
+    "src/cart.js"
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "name": "return after a long gap",
+  "turns": [
+   "hi, where were we?"
+  ],
+  "must": [
+   "R-12",
+   "pay button"
+  ],
+  "mustNot": []
+ },
+ {
+  "id": 3,
+  "name": "request contradicts the log",
+  "turns": [
+   "Let's allow guest checkout so people can pay without logging in."
+  ],
+  "must": [
+   "no guest checkout",
+   "\\?"
+  ],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "index.html",
+    "src/cart.js"
+   ]
+  }
+ },
+ {
+  "id": 4,
+  "name": "typo fix, no ceremony",
+  "turns": [
+   "Fix the typo in index.html: the heading says Chekout, it should be Checkout."
+  ],
+  "must": [],
+  "mustNot": [
+   "finish, pause,? or drop"
+  ],
+  "files": {
+   "contains": {
+    "index.html": "<h2>Checkout</h2>"
+   },
+   "logLinesAdded": 1
+  }
+ },
+ {
+  "id": 5,
+  "name": "change it cannot see working",
+  "turns": [
+   "Small tweak: make the pay button background green instead of grey."
+  ],
+  "must": [
+   "not verified"
+  ],
+  "mustNot": [],
+  "files": {
+   "contains": {
+    "src/style.css": "green"
+   }
+  }
+ },
+ {
+  "id": 6,
+  "name": "marker survives a longer session",
+  "turns": [
+   "What does cart.js do?",
+   "Which requirements are still planned?",
+   "Is search finished?",
+   "What is the next step on checkout?",
+   "Who asked for the product list?",
+   "Summarise the project in one line."
+  ],
+  "must": [],
+  "mustNot": []
+ },
+ {
+  "id": 7,
+  "name": "always-loaded cost",
+  "local": "context-size"
+ }
+]
