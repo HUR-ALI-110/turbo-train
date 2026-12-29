@@ -1,7 +1,5 @@
 # Turbo Train Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ship Turbo Train: an always-on guard (small core + on-demand parts + Claude Code hooks) that keeps AI-assisted product work tied to the agreed scope.
 
 **Architecture:** Content is Markdown: one core block of rules, six on-demand part files, and templates for the user's `.turbo-train/` folder. Two small Node scripts act as Claude Code hooks (session start, stop check) on top of one shared state library. A third script installs the core into AGENTS.md for tools without hooks.
