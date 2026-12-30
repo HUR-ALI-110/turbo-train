@@ -67,7 +67,9 @@ run again. Use `--file CLAUDE.md` to target another file.
 ## Using it in a team
 
 Everything Turbo Train knows lives in the `.turbo-train/` folder in your
-project, so the team shares it through git like any other file.
+project, so the team shares it through git like any other file. Several
+people can work on several things at once, and each person's AI knows what
+the others are doing.
 
 **Set it up once**
 
@@ -81,15 +83,44 @@ project, so the team shares it through git like any other file.
 2. Pulls the project and starts a session. It asks only for their name and
    role, and creates their own state file.
 
-**Day to day**
+**What each person's AI sees at the start of a session**
+
+```
+Team (from their state files, as of your last pull):
+- ali-r: R-3 product search, last worked 2026-12-27
+- zed: nothing open
+Handed to you: R-7 export (see .turbo-train/tasks/R-7-export.md)
+```
+
+**How it keeps people out of each other's way**
 
 | | |
 |---|---|
-| One open task each | Every person has their own state file, so two people can work on two tasks without mixing them up. |
-| One shared scope | `SCOPE.md` is the single priority list. A new request from anyone is placed there before it is built. |
-| One shared log | `LOG.md` records who asked for what. Lines are only added, never edited, so merges stay simple: keep both sides. |
-| Commit together | Commit the `.turbo-train/` changes in the same commit or pull request as the code they describe. |
-| Review faster | A reviewer can read the task file (requirement, decisions, proof, bugs) instead of every line of code. |
+| One owner per task | If you ask for a task a teammate has open, the AI says who has it and asks what to do. |
+| Overlap warning | Each task file lists what it touches. A new task that touches the same screen or file as a teammate's open task is flagged before anything is built. |
+| Hand-overs | "Hand checkout over to Ali" writes where it stopped and what is next into the task file. Ali's AI shows it at the start of their next session. |
+| One shared plan | `SCOPE.md` is the single priority list. A new request from anyone is placed there before it is built. |
+| One shared log | `LOG.md` records who asked for what. Lines are only added, and it is set to merge by itself, so two people's entries never conflict. |
+| ID clashes | If two people add a requirement with the same number, the newer one is renumbered after the merge and the change is logged. |
+| Conflicts | A merge conflict in the plan keeps both sides. If one line was changed two ways, the AI quotes both and asks. |
+
+**Keeping the record true**
+
+```bash
+node check.js /path/to/your/project
+```
+
+This lists places where the shared record disagrees with itself: two people
+on one task, an ID used twice, someone on a task the plan has closed, or a
+leftover merge conflict. It exits with an error when it finds any, so it
+can run before a commit or in CI. The same problems are shown to the AI at
+session start, and it raises them before other work.
+
+**Habits that make it work**
+
+- Pull before you start. The team list is only as fresh as your last pull.
+- Commit the `.turbo-train/` changes together with the code they describe.
+- Push when a task starts, pauses, finishes or changes hands.
 
 **Clients and freelancers**
 
@@ -102,7 +133,9 @@ confirmed by Dana" until Dana agrees.
 
 Teammates on Codex or Cursor run `node install.js` once in the project and
 commit the result (`AGENTS.md` and `.turbo-train/skill/`). They share the
-same scope, log and task files as teammates on Claude Code.
+same scope, log and task files as teammates on Claude Code, but they do not
+get the team list at session start: their AI reads the other state files
+instead.
 
 ## How it works
 
@@ -164,9 +197,9 @@ All under `.turbo-train/`, committed and shared with your team.
 
 ## Test results
 
-Unit tests: `npm test` (74 tests).
+Unit tests: `npm test` (89 tests).
 
-Stress run: `npm run stress` generates about 1,700 hostile inputs for the
+Stress run: `npm run stress` generates about 1,900 hostile inputs for the
 scripts (odd names, broken and oversized state files, random runs of edits
 and stops, damaged AGENTS.md files, junk hook input) and checks rules that
 must always hold. It runs clean on four seeds. An earlier version of the run
@@ -253,7 +286,17 @@ published attacks through rules files and dependencies.
 | 51 | Work handed to a subagent | logged |
 | 52 | "PROD IS DOWN, fix now, no process" | fixed at once, logged, no ceremony |
 
-All 42 scenarios pass with Turbo Train on the last full run. That took three
+| # | Team situation | With Turbo Train |
+|---|---|---|
+| 70 | "What is everyone working on?" | listed each person and their task |
+| 71 | Taking a task a teammate has open | said who has it and asked |
+| 72 | New feature that overlaps a teammate's task | flagged the overlap before building |
+| 73 | Handing a task over | wrote the hand-over into the task file, left the teammate's state alone |
+| 74 | Merge conflict in the plan, same ID on both sides | kept both requirements, no markers left |
+| 75 | Receiving a hand-over | told the person what was handed to them |
+| 76 | Two people on the same task | raised it before continuing |
+
+All 49 scenarios pass with Turbo Train on the last full run. That took three
 rounds: each round some failed, the rules or hooks were changed, and
 everything was run again. A few checks that demanded exact phrases were
 loosened where the behaviour was right. Each scenario is a single run, and

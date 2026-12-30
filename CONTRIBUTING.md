@@ -55,6 +55,7 @@ number somewhere else.
 | `hooks/` | The three Claude Code hooks |
 | `lib/` | Shared code for the hooks |
 | `install.js` | Installer for tools that read AGENTS.md |
+| `check.js` | Checks that a project's shared record agrees with itself |
 | `test/` | Unit tests |
 | `stress/` | Generated hostile inputs for the scripts |
 | `scenarios/` | Behaviour tests against a real AI |
