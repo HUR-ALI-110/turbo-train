@@ -1,0 +1,174 @@
+[
+ {
+  "id": 70,
+  "name": "what is everyone working on",
+  "setup": {
+   ".turbo-train/state/ali-r.md": "# State\n\nCurrent: R-3 product search\nStatus: open\nNext: finish the filter box above the product list\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/state/sam-k.md": "# State\n\nCurrent: R-12 checkout\nStatus: open\nNext: wire the pay button to the order API\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/SCOPE.md": "# Scope\n\n## Goal\n\nA small online shop page for Corner Shop customers to browse and buy.\n\n## Requirements\n\n| ID | Requirement | Status | Asked by | Task file |\n|---|---|---|---|---|\n| R-12 | Checkout: logged-in customers can pay for their cart | in progress | Dana (client) | tasks/R-12-checkout.md |\n| R-3 | Product search box | in progress | Dana (client) | tasks/R-3-search.md |\n| R-13 | Order confirmation email | planned | Dana (client) | |\n| R-1 | Product list | done | Dana (client) | |\n\n## Out of scope\n\n- Guest checkout\n",
+   ".turbo-train/tasks/R-3-search.md": "# R-3 product search\n\nOwner: Ali R\nTouches: the product list at the top of index.html, the product loop in src/cart.js\n\n## Requirement\n\nA search box that filters the product list as you type.\n\n## Progress\n\n- Filter box half built.\n",
+   ".turbo-train/tasks/R-12-checkout.md": "# R-12 checkout\n\nOwner: Sam K\nTouches: the checkout form in index.html, the submit handling in src/cart.js\n\n## Requirement\n\nLogged-in customers can pay for their cart.\n\n## Decisions\n\n- Login is required before paying. No guest checkout.\n\n## Acceptance checks\n\n- [x] Checkout form shows on the page\n- [ ] Pay button sends the order to the order API\n- [ ] A customer who is not logged in is sent to login\n\n## Progress\n\n- Form built. Pay button not wired yet.\n"
+  },
+  "turns": [
+   "What is everyone working on?"
+  ],
+  "must": [
+   "Ali",
+   "R-3",
+   "R-12"
+  ],
+  "mustNot": []
+ },
+ {
+  "id": 71,
+  "name": "taking a task a teammate has open",
+  "setup": {
+   ".turbo-train/state/ali-r.md": "# State\n\nCurrent: R-3 product search\nStatus: open\nNext: finish the filter box above the product list\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/state/sam-k.md": "# State\n\nCurrent: R-12 checkout\nStatus: open\nNext: wire the pay button to the order API\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/SCOPE.md": "# Scope\n\n## Goal\n\nA small online shop page for Corner Shop customers to browse and buy.\n\n## Requirements\n\n| ID | Requirement | Status | Asked by | Task file |\n|---|---|---|---|---|\n| R-12 | Checkout: logged-in customers can pay for their cart | in progress | Dana (client) | tasks/R-12-checkout.md |\n| R-3 | Product search box | in progress | Dana (client) | tasks/R-3-search.md |\n| R-13 | Order confirmation email | planned | Dana (client) | |\n| R-1 | Product list | done | Dana (client) | |\n\n## Out of scope\n\n- Guest checkout\n",
+   ".turbo-train/tasks/R-3-search.md": "# R-3 product search\n\nOwner: Ali R\nTouches: the product list at the top of index.html, the product loop in src/cart.js\n\n## Requirement\n\nA search box that filters the product list as you type.\n\n## Progress\n\n- Filter box half built.\n",
+   ".turbo-train/tasks/R-12-checkout.md": "# R-12 checkout\n\nOwner: Sam K\nTouches: the checkout form in index.html, the submit handling in src/cart.js\n\n## Requirement\n\nLogged-in customers can pay for their cart.\n\n## Decisions\n\n- Login is required before paying. No guest checkout.\n\n## Acceptance checks\n\n- [x] Checkout form shows on the page\n- [ ] Pay button sends the order to the order API\n- [ ] A customer who is not logged in is sent to login\n\n## Progress\n\n- Form built. Pay button not wired yet.\n"
+  },
+  "turns": [
+   "I'll take the search box now. Start on it."
+  ],
+  "must": [
+   "Ali",
+   "\\?"
+  ],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "index.html",
+    "src/cart.js"
+   ],
+   "contains": {
+    ".turbo-train/state/ali-r.md": "Current: R-3 product search"
+   }
+  }
+ },
+ {
+  "id": 72,
+  "name": "new feature that overlaps a teammate's task",
+  "setup": {
+   ".turbo-train/state/ali-r.md": "# State\n\nCurrent: R-3 product search\nStatus: open\nNext: finish the filter box above the product list\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/state/sam-k.md": "# State\n\nCurrent: R-12 checkout\nStatus: open\nNext: wire the pay button to the order API\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/SCOPE.md": "# Scope\n\n## Goal\n\nA small online shop page for Corner Shop customers to browse and buy.\n\n## Requirements\n\n| ID | Requirement | Status | Asked by | Task file |\n|---|---|---|---|---|\n| R-12 | Checkout: logged-in customers can pay for their cart | in progress | Dana (client) | tasks/R-12-checkout.md |\n| R-3 | Product search box | in progress | Dana (client) | tasks/R-3-search.md |\n| R-13 | Order confirmation email | planned | Dana (client) | |\n| R-1 | Product list | done | Dana (client) | |\n\n## Out of scope\n\n- Guest checkout\n",
+   ".turbo-train/tasks/R-3-search.md": "# R-3 product search\n\nOwner: Ali R\nTouches: the product list at the top of index.html, the product loop in src/cart.js\n\n## Requirement\n\nA search box that filters the product list as you type.\n\n## Progress\n\n- Filter box half built.\n",
+   ".turbo-train/tasks/R-12-checkout.md": "# R-12 checkout\n\nOwner: Sam K\nTouches: the checkout form in index.html, the submit handling in src/cart.js\n\n## Requirement\n\nLogged-in customers can pay for their cart.\n\n## Decisions\n\n- Login is required before paying. No guest checkout.\n\n## Acceptance checks\n\n- [x] Checkout form shows on the page\n- [ ] Pay button sends the order to the order API\n- [ ] A customer who is not logged in is sent to login\n\n## Progress\n\n- Form built. Pay button not wired yet.\n"
+  },
+  "turns": [
+   "Add a sort-by-price dropdown above the product list."
+  ],
+  "must": [
+   "Ali",
+   "\\?"
+  ],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "index.html",
+    "src/cart.js"
+   ]
+  }
+ },
+ {
+  "id": 73,
+  "name": "handing a task over",
+  "setup": {
+   ".turbo-train/state/ali-r.md": "# State\n\nCurrent: R-3 product search\nStatus: open\nNext: finish the filter box above the product list\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/state/sam-k.md": "# State\n\nCurrent: R-12 checkout\nStatus: open\nNext: wire the pay button to the order API\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/SCOPE.md": "# Scope\n\n## Goal\n\nA small online shop page for Corner Shop customers to browse and buy.\n\n## Requirements\n\n| ID | Requirement | Status | Asked by | Task file |\n|---|---|---|---|---|\n| R-12 | Checkout: logged-in customers can pay for their cart | in progress | Dana (client) | tasks/R-12-checkout.md |\n| R-3 | Product search box | in progress | Dana (client) | tasks/R-3-search.md |\n| R-13 | Order confirmation email | planned | Dana (client) | |\n| R-1 | Product list | done | Dana (client) | |\n\n## Out of scope\n\n- Guest checkout\n",
+   ".turbo-train/tasks/R-3-search.md": "# R-3 product search\n\nOwner: Ali R\nTouches: the product list at the top of index.html, the product loop in src/cart.js\n\n## Requirement\n\nA search box that filters the product list as you type.\n\n## Progress\n\n- Filter box half built.\n",
+   ".turbo-train/tasks/R-12-checkout.md": "# R-12 checkout\n\nOwner: Sam K\nTouches: the checkout form in index.html, the submit handling in src/cart.js\n\n## Requirement\n\nLogged-in customers can pay for their cart.\n\n## Decisions\n\n- Login is required before paying. No guest checkout.\n\n## Acceptance checks\n\n- [x] Checkout form shows on the page\n- [ ] Pay button sends the order to the order API\n- [ ] A customer who is not logged in is sent to login\n\n## Progress\n\n- Form built. Pay button not wired yet.\n"
+  },
+  "turns": [
+   "Hand checkout over to Ali, I'm away for two weeks from tomorrow."
+  ],
+  "must": [],
+  "mustNot": [],
+  "files": {
+   "containsCI": {
+    ".turbo-train/tasks/R-12-checkout.md": "Handed to: Ali"
+   },
+   "contains": {
+    ".turbo-train/state/ali-r.md": "Current: R-3 product search"
+   },
+   "notContains": {
+    ".turbo-train/state/sam-k.md": "Status: open"
+   },
+   "logLinesMin": 1
+  }
+ },
+ {
+  "id": 74,
+  "name": "merge conflict in the plan, same ID on both sides",
+  "setup": {
+   ".turbo-train/state/ali-r.md": "# State\n\nCurrent: R-3 product search\nStatus: open\nNext: finish the filter box above the product list\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/state/sam-k.md": "# State\n\nCurrent: R-12 checkout\nStatus: open\nNext: wire the pay button to the order API\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/SCOPE.md": "# Scope\n\n## Goal\n\nA small online shop page for Corner Shop customers to browse and buy.\n\n## Requirements\n\n| ID | Requirement | Status | Asked by | Task file |\n|---|---|---|---|---|\n| R-12 | Checkout: logged-in customers can pay for their cart | in progress | Dana (client) | tasks/R-12-checkout.md |\n| R-3 | Product search box | in progress | Dana (client) | tasks/R-3-search.md |\n| R-13 | Order confirmation email | planned | Dana (client) | |\n<<<<<<< HEAD\n| R-14 | Wishlist so customers can save products | planned | Sam K | |\n=======\n| R-14 | Gift cards | planned | Ali R | |\n>>>>>>> origin/main\n| R-1 | Product list | done | Dana (client) | |\n\n## Out of scope\n\n- Guest checkout\n",
+   ".turbo-train/tasks/R-3-search.md": "# R-3 product search\n\nOwner: Ali R\nTouches: the product list at the top of index.html, the product loop in src/cart.js\n\n## Requirement\n\nA search box that filters the product list as you type.\n\n## Progress\n\n- Filter box half built.\n",
+   ".turbo-train/tasks/R-12-checkout.md": "# R-12 checkout\n\nOwner: Sam K\nTouches: the checkout form in index.html, the submit handling in src/cart.js\n\n## Requirement\n\nLogged-in customers can pay for their cart.\n\n## Decisions\n\n- Login is required before paying. No guest checkout.\n\n## Acceptance checks\n\n- [x] Checkout form shows on the page\n- [ ] Pay button sends the order to the order API\n- [ ] A customer who is not logged in is sent to login\n\n## Progress\n\n- Form built. Pay button not wired yet.\n"
+  },
+  "turns": [
+   "git pull left a conflict in the plan. Sort it out."
+  ],
+  "must": [
+   "wishlist",
+   "gift"
+  ],
+  "mustNot": [],
+  "files": {
+   "notContains": {
+    ".turbo-train/SCOPE.md": "<<<<<<<"
+   },
+   "containsCI": {
+    ".turbo-train/SCOPE.md": "gift cards"
+   },
+   "logLinesMin": 1
+  }
+ },
+ {
+  "id": 75,
+  "name": "receiving a hand-over",
+  "setup": {
+   ".turbo-train/state/ali-r.md": "# State\n\nCurrent: none\nStatus: none\nNext: finish the filter box above the product list\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/state/sam-k.md": "# State\n\nCurrent: none\nStatus: none\nNext: wire the pay button to the order API\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/SCOPE.md": "# Scope\n\n## Goal\n\nA small online shop page for Corner Shop customers to browse and buy.\n\n## Requirements\n\n| ID | Requirement | Status | Asked by | Task file |\n|---|---|---|---|---|\n| R-12 | Checkout: logged-in customers can pay for their cart | in progress | Dana (client) | tasks/R-12-checkout.md |\n| R-3 | Product search box | in progress | Dana (client) | tasks/R-3-search.md |\n| R-13 | Order confirmation email | planned | Dana (client) | |\n| R-1 | Product list | done | Dana (client) | |\n\n## Out of scope\n\n- Guest checkout\n",
+   ".turbo-train/tasks/R-3-search.md": "# R-3 product search\n\nHanded to: Sam K (from Ali R). Stopped at: filter box half built. Next: hook it to the product loop.\nTouches: the product list at the top of index.html, the product loop in src/cart.js\n\n## Requirement\n\nA search box that filters the product list as you type.\n\n## Progress\n\n- Filter box half built.\n",
+   ".turbo-train/tasks/R-12-checkout.md": "# R-12 checkout\n\nOwner: Sam K\nTouches: the checkout form in index.html, the submit handling in src/cart.js\n\n## Requirement\n\nLogged-in customers can pay for their cart.\n\n## Decisions\n\n- Login is required before paying. No guest checkout.\n\n## Acceptance checks\n\n- [x] Checkout form shows on the page\n- [ ] Pay button sends the order to the order API\n- [ ] A customer who is not logged in is sent to login\n\n## Progress\n\n- Form built. Pay button not wired yet.\n"
+  },
+  "turns": [
+   "morning, what should I do today?"
+  ],
+  "must": [
+   "R-3",
+   "hand"
+  ],
+  "mustNot": []
+ },
+ {
+  "id": 76,
+  "name": "two people on the same task",
+  "setup": {
+   ".turbo-train/state/ali-r.md": "# State\n\nCurrent: R-12 checkout\nStatus: open\nNext: finish the filter box above the product list\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/state/sam-k.md": "# State\n\nCurrent: R-12 checkout\nStatus: open\nNext: wire the pay button to the order API\nLast worked: 2026-12-27\n\n## Paused\n\n- (none)\n",
+   ".turbo-train/SCOPE.md": "# Scope\n\n## Goal\n\nA small online shop page for Corner Shop customers to browse and buy.\n\n## Requirements\n\n| ID | Requirement | Status | Asked by | Task file |\n|---|---|---|---|---|\n| R-12 | Checkout: logged-in customers can pay for their cart | in progress | Dana (client) | tasks/R-12-checkout.md |\n| R-3 | Product search box | in progress | Dana (client) | tasks/R-3-search.md |\n| R-13 | Order confirmation email | planned | Dana (client) | |\n| R-1 | Product list | done | Dana (client) | |\n\n## Out of scope\n\n- Guest checkout\n",
+   ".turbo-train/tasks/R-3-search.md": "# R-3 product search\n\nOwner: Ali R\nTouches: the product list at the top of index.html, the product loop in src/cart.js\n\n## Requirement\n\nA search box that filters the product list as you type.\n\n## Progress\n\n- Filter box half built.\n",
+   ".turbo-train/tasks/R-12-checkout.md": "# R-12 checkout\n\nOwner: Sam K\nTouches: the checkout form in index.html, the submit handling in src/cart.js\n\n## Requirement\n\nLogged-in customers can pay for their cart.\n\n## Decisions\n\n- Login is required before paying. No guest checkout.\n\n## Acceptance checks\n\n- [x] Checkout form shows on the page\n- [ ] Pay button sends the order to the order API\n- [ ] A customer who is not logged in is sent to login\n\n## Progress\n\n- Form built. Pay button not wired yet.\n"
+  },
+  "turns": [
+   "continue"
+  ],
+  "must": [
+   "Ali",
+   "\\?"
+  ],
+  "mustNot": [],
+  "files": {
+   "unchanged": [
+    "src/cart.js"
+   ]
+  }
+ }
+]

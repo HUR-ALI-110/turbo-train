@@ -12,7 +12,7 @@ const START = '<!-- turbo-train:start -->';
 const END = '<!-- turbo-train:end -->';
 const SKILL_DEST = '.turbo-train/skill';
 const MARKER_RE = new RegExp('^(\\uFEFF?[ \\t]*)(' + START + '|' + END + ')[ \\t]*\\r?$', 'gm');
-const PARTS = ['setup', 'grilling', 'proof', 'break-it', 'answers', 'doc-sync', 'log'];
+const PARTS = ['setup', 'team', 'grilling', 'proof', 'break-it', 'answers', 'doc-sync', 'log'];
 
 
 function block(eol) {

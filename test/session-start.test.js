@@ -59,6 +59,23 @@ test('malformed date: unknown', () => {
 test('date with a note after it still counts', () => {
   assert.ok(buildContext(project(STATE.replace('2026-12-20', '2026-12-20 (Sun)')), env, now).includes('Days since last work: 8'));
 });
+test('team: shows what teammates have open, what was handed over, and record problems', () => {
+  const root = project();
+  write(root, '.turbo-train/SCOPE.md', '| ID | Requirement | Status |\n|---|---|---|\n| R-12 | Checkout | in progress |\n| R-3 | Search | in progress |\n');
+  write(root, '.turbo-train/state/ali-r.md', STATE.replace('R-12 checkout', 'R-3 search'));
+  write(root, '.turbo-train/tasks/R-3-search.md', '# R-3 search\n\nHanded to: Sam K (from Ali R)\n');
+  const out = buildContext(root, env, now);
+  assert.ok(out.includes('ali-r: R-3 search'));
+  assert.ok(out.includes('`turbo-train:team`'));
+  assert.ok(out.includes('Handed to you: R-3 search'));
+  assert.ok(!out.includes('Record problems'));
+  write(root, '.turbo-train/state/ali-r.md', STATE);
+  assert.ok(buildContext(root, env, now).includes('Record problems'));
+});
+test('solo: no team section at all', () => {
+  const out = buildContext(project(), env, now);
+  assert.ok(!out.includes('Team (from') && !out.includes('Handed to you') && !out.includes('Record problems'));
+});
 test('works from a subfolder', () => {
   const root = project();
   write(root, 'src/a.js', '');

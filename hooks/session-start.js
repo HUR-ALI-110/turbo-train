@@ -7,11 +7,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { findRoot, personId, readState, daysSince } = require('../lib/state');
 const session = require('../lib/session');
+const { teammates, handedTo, problems } = require('../lib/team');
 
 const REPO = path.join(__dirname, '..');
 const RECAP_AFTER_DAYS = 3;
 const MAX_STATE_LINES = 30;
 const MAX_LINE_CHARS = 300;
+const MAX_TEAM = 8;
 
 // The state file is fed in on every session, so keep it to its limit even
 // if someone let it grow.
@@ -34,6 +36,28 @@ function coreText() {
     .trim();
 }
 
+const clip = (t) => String(t === null || t === undefined ? 'none' : t).replace(/[`\r\n]/g, ' ').slice(0, 80);
+
+// What the rest of the team is doing, as data for the AI. Empty when solo.
+function teamLines(root, person) {
+  const out = [];
+  const mates = teammates(root, person);
+  if (!mates.length) return out;
+  out.push('', 'Team (from their state files, as of your last pull). Use `turbo-train:team` before starting or switching a task:');
+  mates.slice(0, MAX_TEAM).forEach((m) => {
+    const open = (m.status || '').toLowerCase() === 'open';
+    out.push(`- ${m.person}: ${open ? clip(m.current) : 'nothing open'}${m.lastWorked ? ', last worked ' + clip(m.lastWorked) : ''}`);
+  });
+  if (mates.length > MAX_TEAM) out.push(`- and ${mates.length - MAX_TEAM} more`);
+  handedTo(root, person).slice(0, 5).forEach((h) => out.push(`Handed to you: ${clip(h.task)} (see .turbo-train/tasks/${clip(h.file)})`));
+  const bad = problems(root);
+  if (bad.length) {
+    out.push('Record problems to raise with the person before other work:');
+    bad.slice(0, 5).forEach((b) => out.push('- ' + String(b).replace(/[`\r\n]/g, ' ').slice(0, 160)));
+  }
+  return out;
+}
+
 function buildContext(cwd, env, now) {
   const out = [coreText(), '', 'Names like `turbo-train:setup` are skills.'];
   const root = findRoot(cwd);
@@ -54,6 +78,7 @@ function buildContext(cwd, env, now) {
   if (days !== null && days >= RECAP_AFTER_DAYS) {
     out.push('Open with a 3-line recap: where they stopped, what is half done, the next step.');
   }
+  teamLines(root, person).forEach((l) => out.push(l));
   return out.join('\n');
 }
 

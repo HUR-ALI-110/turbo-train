@@ -6,7 +6,7 @@ description: "Turbo Train part. Use when the .turbo-train folder is missing or t
 # First-session set-up
 
 Run this when `.turbo-train/SCOPE.md` is missing, or when this person has no
-state file. Keep it to a few minutes. Ask one thing at a time.
+state file. Keep it short. Ask one thing at a time.
 
 ## A. The person
 
@@ -36,7 +36,10 @@ If `.turbo-train/SCOPE.md` already exists, stop here.
      Main flows as diagrams; Parts.
    - `LOG.md`: one line each, `YYYY-MM-DD | <who> (<role>) | <R-id or -> | <text>`.
    - Task files `tasks/R-<id>-<name>.md`: Requirement, Decisions,
-     Acceptance checks, Progress, Proof, Bugs.
+     Touches, Acceptance
+     checks, Progress, Proof, Bugs.
+   - `.gitattributes` with the line `LOG.md merge=union`, so two
+     people's log lines merge.
 5. Read the project: README, main entry points, routes or screens, config.
    - **Existing project:** draft `SCOPE.md` (the goal, and what is built,
      half built and planned) and `SYSTEM.md` (the main flows as diagrams,

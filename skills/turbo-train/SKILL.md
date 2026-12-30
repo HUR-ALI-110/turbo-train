@@ -15,6 +15,7 @@ needed. Each part is its own skill:
 | Part | Use it when |
 |---|---|
 | `setup` | `.turbo-train/` is missing, or you have no state file |
+| `team` | other people also work on this project |
 | `grilling` | before building a new feature |
 | `proof` | at the start of a real task, and before saying done |
 | `break-it` | after a real request is built: attack it, then fix what breaks |

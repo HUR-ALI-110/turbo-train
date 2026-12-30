@@ -14,6 +14,7 @@ const { buildContext } = require('../hooks/session-start');
 const { check } = require('../hooks/stop-check');
 const { track } = require('../hooks/track-edit');
 const { install, START, END } = require('../install');
+const { teammates, problems } = require('../lib/team');
 
 let seed = Number((process.argv[process.argv.indexOf('--seed') + 1]) || 1) || 1;
 function rnd() { // mulberry32
@@ -231,6 +232,40 @@ for (let i = 0; i < 40; i++) {
       return shape !== 0;
     } catch (e) { return /is not a folder|is a folder, not a file|must be inside/.test(e.message); }
   }, shape);
+}
+
+// F. Team record ---------------------------------------------------------
+// Random plans and state files, some broken on purpose. The check must never
+// throw, and must catch a doubled ID and a doubled owner whenever one exists.
+for (let i = 0; i < 220; i++) {
+  const detail = {};
+  rule('team', 'finds doubled IDs and doubled owners, and survives junk', () => {
+    const root = tmp();
+    const ids = [];
+    for (let k = 3 + int(5); k > 0; k--) ids.push('R-' + (1 + int(9)));
+    const statuses = ['planned', 'in progress', 'paused'];
+    let scope = '# Scope\n\n| ID | Requirement | Status |\n|---|---|---|\n';
+    ids.forEach((id) => { scope += `| ${id} | ${str().replace(/[|\n\r]/g, ' ')} | ${pick(statuses)} |\n`; });
+    if (i % 9 === 0) scope += str() + '\n| broken row\n||||\n';
+    write(root, '.turbo-train/SCOPE.md', scope);
+    const people = ['a', 'b', 'c'].slice(0, 1 + int(3));
+    const on = {};
+    people.forEach((p) => {
+      const id = pick(ids);
+      const open = rnd() < 0.7;
+      if (open) (on[id] = on[id] || []).push(p);
+      write(root, `.turbo-train/state/${p}.md`, `Current: ${id} thing\nStatus: ${open ? 'open' : 'none'}\nNext: x\nLast worked: 2026-12-20\n`);
+    });
+    if (i % 11 === 0) write(root, '.turbo-train/state/junk.md', str());
+    const dupId = ids.some((id, k) => ids.indexOf(id) !== k);
+    const dupOwner = Object.keys(on).some((id) => on[id].length > 1);
+    detail.ids = ids; detail.on = on;
+    const found = problems(root);
+    const mates = teammates(root, 'a');
+    if (!Array.isArray(found) || !Array.isArray(mates)) return false;
+    if (found.some((f) => typeof f !== 'string')) return false;
+    return found.some((f) => /more than once/.test(f)) === dupId && found.some((f) => /at once/.test(f)) === dupOwner;
+  }, detail);
 }
 
 // E. Hooks as real programs ----------------------------------------------

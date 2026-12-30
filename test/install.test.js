@@ -46,6 +46,7 @@ test('copies parts and points the core at them', () => {
   install(d, {});
   assert.ok(fs.existsSync(path.join(d, '.turbo-train/skill/parts/proof.md')));
   assert.ok(fs.existsSync(path.join(d, '.turbo-train/skill/parts/break-it.md')));
+  assert.ok(fs.existsSync(path.join(d, '.turbo-train/skill/parts/team.md')));
   assert.ok(agents(d).includes('`.turbo-train/skill/parts/proof.md`'));
   assert.ok(!fs.readFileSync(path.join(d, '.turbo-train/skill/parts/proof.md'), 'utf8').startsWith('---'));
 });
