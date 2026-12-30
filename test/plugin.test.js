@@ -33,3 +33,12 @@ test('marketplace lists the plugin at the repo root', () => {
   assert.equal(m.plugins[0].name, 'turbo-train');
   assert.equal(m.plugins[0].source, './');
 });
+test('short-replies is listed, and its hook prints the rules and a one-line reminder', () => {
+  const { execFileSync } = require('node:child_process');
+  const e = json('.claude-plugin/marketplace.json').plugins.find((x) => x.name === 'short-replies');
+  const dir = path.join(root, e.source);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, '.claude-plugin/plugin.json'), 'utf8')).name, 'short-replies');
+  const run = (...a) => execFileSync('node', [path.join(dir, 'hooks/rules.js'), ...a]).toString();
+  assert.ok(run('full').startsWith('# Short replies'));
+  assert.equal(run().trim().split('\n').length, 1);
+});

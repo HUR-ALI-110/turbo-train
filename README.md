@@ -52,6 +52,16 @@ claude plugin install turbo-train@turbo-train
 
 The first session in a project runs a short set-up.
 
+### Optional: short replies
+
+A second, separate plugin in this repository. It keeps every reply short but
+complete, shows technical plans as a diagram and UI work as a picture. It
+works with or without Turbo Train.
+
+```bash
+claude plugin install short-replies@turbo-train
+```
+
 ### Codex, Cursor and other tools that read AGENTS.md
 
 From a copy of this repository:

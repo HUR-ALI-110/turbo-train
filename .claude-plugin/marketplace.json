@@ -8,6 +8,11 @@
       "name": "turbo-train",
       "source": "./",
       "description": "Keeps AI-assisted product work tied to the agreed scope."
+    },
+    {
+      "name": "short-replies",
+      "source": "./plugins/short-replies",
+      "description": "Short, complete replies: result first, a diagram for technical plans, a picture for UI work."
     }
   ],
   "description": "Turbo Train: keeps AI-assisted product work tied to the agreed scope."
