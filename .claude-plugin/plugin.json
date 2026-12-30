@@ -1,6 +1,6 @@
 {
   "name": "turbo-train",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Keeps AI-assisted product work tied to the agreed scope: one open task, requests placed before they are built, proof before done.",
   "license": "MIT",
   "author": {

@@ -46,6 +46,12 @@ contributors. A maintainer will run them before merging.
 The tests enforce these. If you need to add words to the core, cut the same
 number somewhere else.
 
+## Releasing
+
+Raise the version in `.claude-plugin/plugin.json` and `package.json` with
+every change to the plugin. People who already installed it only get an
+update when the version goes up.
+
 ## Where things are
 
 | Path | What it is |

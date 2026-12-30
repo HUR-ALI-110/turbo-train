@@ -13,7 +13,7 @@ const json = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 test('manifest names the plugin', () => {
   const m = json('.claude-plugin/plugin.json');
   assert.equal(m.name, 'turbo-train');
-  assert.equal(m.version, '0.1.0');
+  assert.equal(m.version, json('package.json').version);
   assert.ok(m.description);
 });
 test('hooks.json registers session start, edit tracking and stop', () => {

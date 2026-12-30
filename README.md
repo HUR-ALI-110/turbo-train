@@ -62,6 +62,18 @@ works with or without Turbo Train.
 claude plugin install short-replies@turbo-train
 ```
 
+### Already installed? Update
+
+```bash
+claude plugin marketplace update turbo-train
+```
+
+```bash
+claude plugin update turbo-train@turbo-train
+```
+
+Then start a new session.
+
 ### Codex, Cursor and other tools that read AGENTS.md
 
 From a copy of this repository:
