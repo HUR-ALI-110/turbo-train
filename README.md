@@ -56,7 +56,9 @@ The first session in a project runs a short set-up.
 
 A second, separate plugin in this repository. It keeps every reply short but
 complete: it aims for 50 words with a limit of 80, unless you ask for
-detail. Technical plans come as a diagram and UI work as a picture. It works
+detail. Technical plans get up to 150 words: goal, a
+now and after diagram, steps, risks and one decision. UI work comes as a
+picture. It works
 with or without Turbo Train.
 
 ```bash

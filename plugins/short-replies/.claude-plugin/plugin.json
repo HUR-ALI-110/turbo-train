@@ -1,6 +1,6 @@
 {
   "name": "short-replies",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Short, complete replies in every session: result first, a diagram for technical plans, a picture for UI work.",
   "author": { "name": "Mohzaib Ali" }
 }
