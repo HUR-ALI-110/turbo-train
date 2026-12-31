@@ -10,7 +10,8 @@ People do not read long replies. Be short and still complete.
 ## Shape of a reply
 
 - Start with the marker line, then the result or the decision needed.
-- About 120 words by default. Go longer only when the person asks for detail.
+- Aim for 50 words, never pass 80, diagrams and code aside. Go longer only
+  when the person asks for detail.
 - One idea per line. Use a table for comparisons and a list for steps.
 - No preamble, no recap of what was asked, no closing offers.
 - Say what is not done or not verified. Never leave it out to stay short.

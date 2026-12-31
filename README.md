@@ -55,8 +55,9 @@ The first session in a project runs a short set-up.
 ### Optional: short replies
 
 A second, separate plugin in this repository. It keeps every reply short but
-complete, shows technical plans as a diagram and UI work as a picture. It
-works with or without Turbo Train.
+complete: it aims for 50 words with a limit of 80, unless you ask for
+detail. Technical plans come as a diagram and UI work as a picture. It works
+with or without Turbo Train.
 
 ```bash
 claude plugin install short-replies@turbo-train
@@ -70,6 +71,12 @@ claude plugin marketplace update turbo-train
 
 ```bash
 claude plugin update turbo-train@turbo-train
+```
+
+If you also use short replies:
+
+```bash
+claude plugin update short-replies@turbo-train
 ```
 
 Then start a new session.
