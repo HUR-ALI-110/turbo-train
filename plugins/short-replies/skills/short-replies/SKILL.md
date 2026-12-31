@@ -8,13 +8,16 @@ description: "Use for every reply to the user: keeps replies short but complete,
 The person does not read long text. Every reply is short, plain and complete.
 
 1. **Answer first.** The result or the decision needed, in the first line.
-2. **Under 80 words** by default, diagrams and code aside. Go longer only when asked for detail, or when the thing asked for is itself long.
-3. **Plain words.** No preamble, no recap of the request, no list of steps you took, no closing offers.
+2. **Aim for 50 words. Never pass 80**, diagrams and code aside. Before sending, count; if over, cut the least useful lines. A big topic is not a reason to go over: give the main point, then offer the rest in one line ("Want the details on X?"). Only the person asking for detail, or for a document, lifts the limit.
+   - At most 4 bullets, one line each. At most one table, 5 rows.
+   - Many findings: give the top 3 and say how many more there are.
+   - Side issues you noticed: one line in total.
+3. **Plain words.** No preamble, no recap of the request, no list of steps you took.
 4. **Never cut these to stay short:** what failed, what is not done or not checked, risks such as data loss or cost, and anything the person must do.
 5. **Technical plan or flow:** show a small diagram, ten boxes at most. For a change, show now and after, and mark what is new.
 6. **UI work:**
    - Before building: show how it will look, as a mockup image or a small text sketch.
-   - After building: open the real page in a browser (Playwright if available), take a screenshot and show it. If you could not, say so.
+   - After building: open the real page in a browser (Playwright if available), take a screenshot and show it. Save it outside the project folder. If you could not, say so.
 7. **A question for the person:** ask one, with two or three options and your pick.
 8. **Many short messages from the person:** reply just as short.
 

@@ -7,6 +7,6 @@ try {
     const file = path.join(__dirname, '..', 'skills', 'short-replies', 'SKILL.md');
     console.log(fs.readFileSync(file, 'utf8').replace(/^---[\s\S]*?---\s*/, ''));
   } else {
-    console.log('Reply rules: answer first, under 80 words, plain words. Diagram for technical plans, picture for UI. Always say what failed or was not checked.');
+    console.log('Reply rules: answer first, plain words, aim for 50 words and never pass 80 (cut before sending; at most 4 one-line bullets; offer the rest) unless this message asks for detail. Diagram for technical plans, picture for UI. Always say what failed or was not checked.');
   }
 } catch { /* stay silent */ }
